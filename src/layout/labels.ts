@@ -1,7 +1,7 @@
 // Labels and steps of the edges drawn after ELK: beside a run of the route, clear of nodes, other
 // labels and (for routes new since rank, align and cols) group borders, headers and every line.
 
-import { textBlock } from "../text.ts";
+import { measure, textBlock } from "../text.ts";
 import type { Box, Point, SceneEdge, SceneGroup, TextBlock } from "../types.ts";
 import type { Routed } from "./context.ts";
 import {
@@ -69,7 +69,7 @@ export function placeFreeLabels(ctx: Routed): void {
       { x: g.box.x, y: g.box.y + g.box.h - 1, w: g.box.w, h: 2 },
     ]);
     const lines = edges.filter((x) => x !== edge).map((x) => x.points);
-    const search = (fine = false, sw = w, sh = h) =>
+    const search = (fine = false, sw = w, sh = h, clear = 0) =>
       labelSpot(
         edge.points,
         sw,
@@ -82,6 +82,7 @@ export function placeFreeLabels(ctx: Routed): void {
         ],
         lines,
         fine,
+        clear,
       );
     // Beside the longest upright run, unless another line runs through the label there or it
     // lands on a group's border line: then the first clear spot along the route, as for a fresh
@@ -108,13 +109,37 @@ export function placeFreeLabels(ctx: Routed): void {
     // beside an ELK line tries more spots along each run before it gives up its place; when none
     // is clear, the spot that runs into the fewest things.
     const hits = hardHits(ctx, edge);
+    // A spot with another line under LABEL_ROOM px away reads as that line's label, so a spot
+    // with room is tried first, then the first clear one as before.
+    const crowded = (b: Box) => {
+      const room = {
+        x: b.x - LABEL_ROOM,
+        y: b.y - LABEL_ROOM,
+        w: b.w + 2 * LABEL_ROOM,
+        h: b.h + 2 * LABEL_ROOM,
+      };
+      return lines.some((pts) => segmentsOf(pts).some(([p, q]) => segmentHits(p, q, room, 0)));
+    };
+    const good = usual && !crossed(usual) && !hits(usual) ? usual : undefined;
     let found =
-      (usual && !crossed(usual) && !hits(usual) ? usual : search()) ??
+      (good && !crowded(good) ? good : undefined) ??
+      search(false, w, h, LABEL_ROOM) ??
+      (drawnAfter ? undefined : search(true, w, h, LABEL_ROOM)) ??
+      good ??
+      search() ??
       (drawnAfter ? undefined : search(true));
-    // Then wrapped at half its width, which a gap between two lines may hold.
+    // Then wrapped at half its width, which a gap between two lines may hold, but never inside a
+    // word: "watch page" becomes two lines, not "watc", "h", "page".
+    const widest = e.label
+      ? Math.max(...e.label.split(/\s+/).map((x) => measure(x, SIZES.edgeLabel)))
+      : 0;
     const narrow =
       !found && !drawnAfter && e.label
-        ? textBlock(e.label, SIZES.edgeLabel, Math.ceil(block.width / 2) + 1)
+        ? textBlock(
+            e.label,
+            SIZES.edgeLabel,
+            Math.max(Math.ceil(block.width / 2), Math.ceil(widest)) + 1,
+          )
         : undefined;
     if (narrow && narrow.lines.length > block.lines.length) {
       const size = sized(narrow);
@@ -218,7 +243,18 @@ function titleBand(g: SceneGroup): Box[] {
   if (g.overlay || g.lane || g.type === "pool" || g.type === "lane" || !g.label.lines.length)
     return [];
   const t = headerText(g);
-  return [{ x: g.box.x, y: g.box.y, w: g.box.w, h: Math.max(28, t.y + t.h - g.box.y) }];
+  const top = { x: g.box.x, y: g.box.y, w: g.box.w, h: Math.max(28, t.y + t.h - g.box.y) };
+  // A band frame (the Google Cloud frame) paints its whole header and an 8px rim around the
+  // inner panel: a label on it reads as part of the frame.
+  const p = g.inner?.box;
+  if (!p) return [top];
+  const { x, y, w, h } = g.box;
+  return [
+    { ...top, h: Math.max(top.h, p.y - y) },
+    { x, y, w: p.x - x, h },
+    { x: p.x + p.w, y, w: x + w - p.x - p.w, h },
+    { x, y: p.y + p.h, w, h: y + h - p.y - p.h },
+  ];
 }
 
 /** The box around each arrowhead an edge draws (9px long and wide at its tip), 1px wider. */
@@ -239,6 +275,9 @@ function headsOf(e: SceneEdge): Box[] {
   });
 }
 
+/** The room a label keeps from every line but its own when it can (px). */
+const LABEL_ROOM = 10;
+
 /** 1/12 to 11/12 of a run, nearest its middle first. */
 const TWELFTHS = Array.from({ length: 11 }, (_, i) => (i + 1) / 12).sort(
   (a, b) => Math.abs(a - 0.5) - Math.abs(b - 0.5),
@@ -258,18 +297,24 @@ export function labelSpot(
   avoid: Box[],
   lines: Point[][],
   fine = false,
+  clear = 0,
 ): Box | undefined {
-  const stroke = ([p, q]: Seg): Box => ({
-    x: Math.min(p.x, q.x) - 1,
-    y: Math.min(p.y, q.y) - 1,
-    w: Math.abs(q.x - p.x) + 2,
-    h: Math.abs(q.y - p.y) + 2,
-  });
+  // `clear` widens every other line, never the edge's own: the label stays beside its line.
+  const stroke =
+    (pad: number) =>
+    ([p, q]: Seg): Box => ({
+      x: Math.min(p.x, q.x) - pad,
+      y: Math.min(p.y, q.y) - pad,
+      w: Math.abs(q.x - p.x) + 2 * pad,
+      h: Math.abs(q.y - p.y) + 2 * pad,
+    });
   const tips = (pts: Point[]) =>
     [pts[0], pts.at(-1)].flatMap((p) => (p ? [{ x: p.x - 6, y: p.y - 6, w: 12, h: 12 }] : []));
   const walls = [
     ...avoid,
-    ...[...lines, points].flatMap((pts) => [...segmentsOf(pts).map(stroke), ...tips(pts)]),
+    ...lines.flatMap((pts) => [...segmentsOf(pts).map(stroke(1 + clear)), ...tips(pts)]),
+    ...segmentsOf(points).map(stroke(1)),
+    ...tips(points),
   ];
   const spot = spotsAlong(points, w, h, fine ? TWELFTHS : [0.5, 1 / 3, 2 / 3]).find(
     (b) => !walls.some((o) => meet(b, o)),
