@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. Follows [Semantic Versioning](https://semver.org/).
 
+## [0.15.1] - 2026-11-28
+
+### Fixed
+
+- **An edge label is never broken inside a word.** A beside label with no clear spot is tried again at half its width, which could split a word into letters ("watc", "h", "page" in system-design-video-streaming, "Object", "Create", "d" in aws-genai-rag). The narrow width is now at least the label's widest word.
+- **Labels keep off a band frame.** The Google Cloud frame paints its whole header band and an 8px rim around its inner panel; a label beside a line could land on the band's lower edge (the HTTPS label in gcp-web-app). Placement now treats the band and the rim as part of the frame.
+
+### Changed
+
+- **A label keeps 10px of room from every other line when it can.** A label 6px from its own line but 3px from another reads as the other line's label. Placement now tries spots with 10px of room from every line but the label's own first, then the first clear spot as before. Over the 77 examples, labels with another line under 10px away went from 27 to 14 (of 549), and labels nearer another line than their own from 9 to 5. Review: 77 pass, 0 hard defects, mean 98.716 (was 98.717).
+
 ## [0.15.0] - 2026-11-28
 
 What readers ask for most, measured and acted on. The most-reacted appearance and layout issues of mermaid, d2, PlantUML, draw.io, Excalidraw, Structurizr, diagrams, elkjs and dagre (about 1,018 issues with 3 or more reactions, read 2026-11-28) put whitespace, uneven gaps, edge routing and label placement near the top, next to official icons and containers orrery already has. Seven AWS reference architectures set the density target (node footprints over the canvas: about 0.13 to 0.28). orrery's empty space came from one rule: every labelled arrow got a layer of its own.

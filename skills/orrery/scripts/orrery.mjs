@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// orrery 0.15.0 (MIT). Generated from src/ by scripts/build.mjs; do not edit.
+// orrery 0.15.1 (MIT). Generated from src/ by scripts/build.mjs; do not edit.
 // Bundles yaml (ISC, Eemeli Aro). ELK (EPL-2.0) and resvg (MPL-2.0) load from ./vendor.
 import { createRequire as __sdwRequire } from "node:module";
 const require = __sdwRequire(import.meta.url);
@@ -9888,7 +9888,7 @@ function hexColor(r6, value2, key, where, subject, extra = []) {
 }
 
 // src/cli/help.ts
-var VERSION = true ? "0.15.0" : "dev";
+var VERSION = true ? "0.15.1" : "dev";
 var HELP = `orrery ${VERSION}: architecture and system design diagrams with official icons
 
 Usage:
@@ -12988,7 +12988,7 @@ function placeFreeLabels(ctx) {
       { x: g.box.x, y: g.box.y + g.box.h - 1, w: g.box.w, h: 2 }
     ]);
     const lines2 = edges.filter((x2) => x2 !== edge3).map((x2) => x2.points);
-    const search2 = (fine2 = false, sw = w, sh = h) => labelSpot(
+    const search2 = (fine2 = false, sw = w, sh = h, clear2 = 0) => labelSpot(
       edge3.points,
       sw,
       sh,
@@ -12999,7 +12999,8 @@ function placeFreeLabels(ctx) {
         ...groups.flatMap((g) => g.iconBox ? [g.iconBox] : [])
       ],
       lines2,
-      fine2
+      fine2,
+      clear2
     );
     const usual = fresh ? void 0 : freeLabelBox(edge3.points, w, h, avoid);
     const inside4 = (v, lo, len2) => v > lo + 1 && v < lo + len2 - 1;
@@ -13012,8 +13013,23 @@ function placeFreeLabels(ctx) {
       );
     };
     const hits5 = hardHits(ctx, edge3);
-    let found = (usual && !crossed(usual) && !hits5(usual) ? usual : search2()) ?? (drawnAfter ? void 0 : search2(true));
-    const narrow = !found && !drawnAfter && e.label ? textBlock(e.label, SIZES.edgeLabel, Math.ceil(block3.width / 2) + 1) : void 0;
+    const crowded2 = (b) => {
+      const room2 = {
+        x: b.x - LABEL_ROOM,
+        y: b.y - LABEL_ROOM,
+        w: b.w + 2 * LABEL_ROOM,
+        h: b.h + 2 * LABEL_ROOM
+      };
+      return lines2.some((pts) => segmentsOf(pts).some(([p, q2]) => segmentHits(p, q2, room2, 0)));
+    };
+    const good = usual && !crossed(usual) && !hits5(usual) ? usual : void 0;
+    let found = (good && !crowded2(good) ? good : void 0) ?? search2(false, w, h, LABEL_ROOM) ?? (drawnAfter ? void 0 : search2(true, w, h, LABEL_ROOM)) ?? good ?? search2() ?? (drawnAfter ? void 0 : search2(true));
+    const widest2 = e.label ? Math.max(...e.label.split(/\s+/).map((x2) => measure2(x2, SIZES.edgeLabel))) : 0;
+    const narrow = !found && !drawnAfter && e.label ? textBlock(
+      e.label,
+      SIZES.edgeLabel,
+      Math.max(Math.ceil(block3.width / 2), Math.ceil(widest2)) + 1
+    ) : void 0;
     if (narrow && narrow.lines.length > block3.lines.length) {
       const size = sized(narrow);
       const spot = search2(true, size.w, size.h);
@@ -13081,7 +13097,16 @@ function titleBand(g) {
   if (g.overlay || g.lane || g.type === "pool" || g.type === "lane" || !g.label.lines.length)
     return [];
   const t = headerText(g);
-  return [{ x: g.box.x, y: g.box.y, w: g.box.w, h: Math.max(28, t.y + t.h - g.box.y) }];
+  const top = { x: g.box.x, y: g.box.y, w: g.box.w, h: Math.max(28, t.y + t.h - g.box.y) };
+  const p = g.inner?.box;
+  if (!p) return [top];
+  const { x: x2, y, w, h } = g.box;
+  return [
+    { ...top, h: Math.max(top.h, p.y - y) },
+    { x: x2, y, w: p.x - x2, h },
+    { x: p.x + p.w, y, w: x2 + w - p.x - p.w, h },
+    { x: x2, y: p.y + p.h, w, h: y + h - p.y - p.h }
+  ];
 }
 function headsOf(e) {
   const ends3 = [];
@@ -13099,20 +13124,23 @@ function headsOf(e) {
     return [{ x: x2, y, w: Math.max(...xs) + 1 - x2, h: Math.max(...ys) + 1 - y }];
   });
 }
+var LABEL_ROOM = 10;
 var TWELFTHS = Array.from({ length: 11 }, (_, i) => (i + 1) / 12).sort(
   (a, b) => Math.abs(a - 0.5) - Math.abs(b - 0.5)
 );
-function labelSpot(points, w, h, avoid, lines2, fine2 = false) {
-  const stroke3 = ([p, q2]) => ({
-    x: Math.min(p.x, q2.x) - 1,
-    y: Math.min(p.y, q2.y) - 1,
-    w: Math.abs(q2.x - p.x) + 2,
-    h: Math.abs(q2.y - p.y) + 2
+function labelSpot(points, w, h, avoid, lines2, fine2 = false, clear2 = 0) {
+  const stroke3 = (pad2) => ([p, q2]) => ({
+    x: Math.min(p.x, q2.x) - pad2,
+    y: Math.min(p.y, q2.y) - pad2,
+    w: Math.abs(q2.x - p.x) + 2 * pad2,
+    h: Math.abs(q2.y - p.y) + 2 * pad2
   });
   const tips = (pts) => [pts[0], pts.at(-1)].flatMap((p) => p ? [{ x: p.x - 6, y: p.y - 6, w: 12, h: 12 }] : []);
   const walls = [
     ...avoid,
-    ...[...lines2, points].flatMap((pts) => [...segmentsOf(pts).map(stroke3), ...tips(pts)])
+    ...lines2.flatMap((pts) => [...segmentsOf(pts).map(stroke3(1 + clear2)), ...tips(pts)]),
+    ...segmentsOf(points).map(stroke3(1)),
+    ...tips(points)
   ];
   const spot = spotsAlong(points, w, h, fine2 ? TWELFTHS : [0.5, 1 / 3, 2 / 3]).find(
     (b) => !walls.some((o) => meet(b, o))
@@ -39536,7 +39564,7 @@ var TOOLS = [
 var SERVER = {
   name: "orrery",
   title: "orrery",
-  version: true ? "0.15.0" : "dev"
+  version: true ? "0.15.1" : "dev"
 };
 var MODERN = ["2026-07-28"];
 var LEGACY = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
