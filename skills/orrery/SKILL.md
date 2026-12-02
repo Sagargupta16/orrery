@@ -2,7 +2,7 @@
 name: orrery
 description: >-
   Draws professional diagrams with official icons (AWS, Azure, Google Cloud, Kubernetes, GitHub,
-  IBM, 5,558 tech logos and 7,832 generic symbols) for architecture and system design,
+  IBM, 5,610 tech logos and 7,832 generic symbols) for architecture and system design,
   flowcharts, BPMN processes and swimlanes, sequence, ER and state machine diagrams, timelines
   and roadmaps, org charts and trees, mind maps and customer journeys, rendered to SVG and PNG for
   docs and READMEs plus draw.io, React TSX, HTML and Mermaid. Use when the user asks for an
@@ -20,7 +20,7 @@ metadata:
 
 # orrery
 
-Write a small YAML spec (nodes with official icons, nested groups, labelled edges); the bundled CLI lays it out with ELK and renders it. The default follows the vendors' own rules: white background, icons in their own colors, labels under icons, open arrowheads, orthogonal lines, no animation; `skin: stage` is the opt-in custom look. No install: the CLI, the layout engine, the PNG renderer, the fonts and the official AWS, Azure, Google Cloud and Kubernetes packs ship in this folder; the logo and glyph sets (18,307 icons in all) load from their npm libraries the first time a diagram uses them and are cached. Node.js 22 or newer is the only requirement.
+Write a small YAML spec (nodes with official icons, nested groups, labelled edges); the bundled CLI lays it out with ELK and renders it. The default follows the vendors' own rules: white background, icons in their own colors, labels under icons, open arrowheads, orthogonal lines, no animation; `skin: stage` is the opt-in custom look. No install: the CLI, the layout engine, the PNG renderer, the fonts and the official AWS, Azure, Google Cloud and Kubernetes packs ship in this folder; the logo and glyph sets (18,673 icons in all) load from their npm libraries the first time a diagram uses them and are cached. Node.js 22 or newer is the only requirement.
 
 ```bash
 node <this-skill-folder>/scripts/orrery.mjs <command>
