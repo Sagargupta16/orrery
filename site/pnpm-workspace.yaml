@@ -1,3 +1,8 @@
 # pnpm reads build-script approval from here; esbuild bundles the playground (scripts/build-browser.mjs).
 allowBuilds:
   esbuild: true
+
+# svgo 4.1.0 (latest) and css-select 6 pin css-what ^7, whose parser has denial-of-service advisories (patched in
+# 8.1.0). 8.x only dropped the CommonJS build. Remove this once svgo depends on css-what 8.
+overrides:
+  css-what@7: '^8.1.0'
