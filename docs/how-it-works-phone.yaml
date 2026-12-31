@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../skills/orrery/references/diagram.schema.json
+# docs/how-it-works.yaml for a phone: one column of cards, no wider than a phone can show at a readable size.
+title: How orrery works
+direction: down
+look: card
+layout: { spacing: 0.69 }
+animate: relay
+legend:
+  solid: Main path
+  dashed: "Fixes, kept when they help"
+groups:
+  engine: { type: boundary, label: orrery CLI }
+  outputs: { type: zone, label: Outputs }
+nodes:
+  code: { icon: tabler:folder-code, label: Your code }
+  agent: { icon: tabler:robot, label: Your agent }
+  spec: { icon: si:yaml, label: diagram.yaml }
+  validate: { icon: tabler:list-check, label: Validate, note: errors with their fix, in: engine }
+  layout: { icon: tabler:hierarchy-3, label: Lay out, note: no coordinates, in: engine }
+  review: { icon: tabler:ruler-measure, label: Measure, note: six scores, in: engine }
+  render: { icon: tabler:brush, label: Render, note: official icons, in: engine }
+  svg: { icon: logos:svg, label: SVG, in: outputs, look: icon, size: sm }
+  png: { icon: tabler:photo, label: PNG, in: outputs, look: icon, size: sm }
+  drawio: { icon: si:diagramsdotnet, label: draw.io, in: outputs, look: icon, size: sm }
+  tsx: { icon: logos:react, label: React, in: outputs, look: icon, size: sm }
+  html: { icon: logos:html-5, label: HTML, in: outputs, look: icon, size: sm }
+edges:
+  - code -> agent: { label: reads, step: 1 }
+  - agent -> spec: { label: writes, step: 2 }
+  - spec -> validate: { step: 3 }
+  - validate -> layout: { step: 4 }
+  - layout -> review: { step: 5 }
+  # Runs from the review back to the spec; written in layout order with the arrow flipped.
+  - { from: spec, to: review, arrow: start, line: dashed, step: 6 }
+  - review -> render: { step: 7 }
+  - render -> outputs: { step: 8 }

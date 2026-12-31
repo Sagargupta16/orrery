@@ -28,6 +28,7 @@ CI runs all of these, with the tests on Ubuntu and Windows across Node 22, 24 an
 - `pages.yml` deploys `site/` (its own pnpm project) to https://sagargupta.online/orrery/ from `main`. Gallery captions come from `examples/README.md`, so a new example needs an entry there.
 - One version sits in `package.json`, both `.claude-plugin/` manifests, `plugin.json`, `gemini-extension.json`, `mcpb/manifest.json`, `server.json`, SKILL.md metadata and the CHANGELOG head; `check-repo.mjs` fails on skew. The root `plugin.json` (Copilot CLI, Cursor) allows only its listed keys.
 - Generated, never edited by hand: `orrery.mjs` and `vendor/` in `skills/orrery/scripts/`, `assets/icons/*.json` and `assets/fonts/metrics.json` in `skills/orrery/`, `examples/*.svg|png`.
+- README pictures are drawn, never edited as SVG: `docs/*.svg` by `pnpm gallery` from the YAML beside them, `docs/readme/*.svg` by `python scripts/build_pictures.py` from the CLI's own output on `evals/selftest/specs/good.yaml`. No gate checks the second set, so rerun it after a renderer, review or command change.
 - On Renovate branches `icons.yml` rebuilds the icon pins (without `--latest`: vendor packs re-pin only by hand or with its `latest` input), bundle and gallery and commits as github-actions[bot], which `renovate.json` lists in `gitIgnoredAuthors`. Renovate's hosted app cannot run build scripts itself.
 - Workflow actions are pinned by commit SHA with a `# vX.Y.Z` comment, which Renovate keeps current. Never go back to a tag.
 

@@ -87,10 +87,10 @@ error DG108 unknown key "lable" in node "db"
 failed: 2 error(s), 0 warning(s)`;
 
 const reviewSample = `$ orrery review gitops-0.2.yaml --width 880
-review gitops-0.2: 1964x786 in a 880px column
-score 85.3/100  FAIL
+review gitops-0.2: 1996x850 in a 880px column
+score 84.6/100  FAIL
 blocker quality.label-size node labels render
-        at 5.82px at this width
+        at 5.73px at this width
         fix: use direction: down`;
 ---
 
@@ -254,7 +254,7 @@ blocker quality.label-size node labels render
       <figure class="panel overflow-hidden bg-white p-4 sm:p-6">
         <img
           src={url("art/how-it-works-light.svg")}
-          alt="A YAML spec is validated, laid out by ELK, checked and rendered with the icon packs to SVG, PNG, draw.io, TSX and HTML"
+          alt="Your agent reads your code and writes a YAML spec. orrery validates it, lays it out, measures it, sends patches back to the spec, and renders it with the official icons to SVG, PNG, draw.io, React TSX and HTML"
           class="mx-auto max-h-[720px] w-auto"
           width={meta.how.width}
           height={meta.how.height}
@@ -302,7 +302,7 @@ blocker quality.label-size node labels render
         <pre class="mt-4 overflow-x-auto rounded-xl border border-line bg-canvas/60 p-4 font-mono text-[0.74rem] leading-relaxed text-dim"><code set:text={reviewSample} /></pre>
       </div>
       <div class="panel p-6">
-        <h3 class="text-lg font-semibold tracking-tight">Animated by default</h3>
+        <h3 class="text-lg font-semibold tracking-tight">Still by default, moving when asked</h3>
         <p class="mt-2 text-sm text-dim">
           <code class="font-mono text-ink">animate: packets</code> sends a packet along every edge,{" "}
           <code class="font-mono text-ink">flow</code> moves the dashes, <code class="font-mono text-ink">none</code>{" "}
