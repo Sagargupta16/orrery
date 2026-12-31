@@ -289,6 +289,12 @@
       "source": "https://getbootstrap.com/docs/5.3/about/brand"
     },
     {
+      "slug": "browserslist",
+      "title": "Browserslist",
+      "license": "MIT",
+      "source": "https://github.com/browserslist/browsersl.ist/blob/067a07ccb0ed6e93b9a09746f0cc14ce04ee3fd1/client/public/logo.svg"
+    },
+    {
       "slug": "cheerio",
       "title": "Cheerio",
       "license": "MIT",
