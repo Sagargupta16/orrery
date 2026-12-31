@@ -41,12 +41,14 @@ function jobs() {
     args: ["-f", "svg", "--theme", "both"],
     files: ["docs/hero-light.svg", "docs/hero-dark.svg"],
   });
-  list.push({
-    spec: join(root, "docs/how-it-works.yaml"),
-    base: "docs/how-it-works",
-    args: ["-f", "svg", "--theme", "both"],
-    files: ["docs/how-it-works-light.svg", "docs/how-it-works-dark.svg"],
-  });
+  // The phone figure is its own spec: the same story in one column.
+  for (const name of ["how-it-works", "how-it-works-phone"])
+    list.push({
+      spec: join(root, `docs/${name}.yaml`),
+      base: `docs/${name}`,
+      args: ["-f", "svg", "--theme", "both"],
+      files: [`docs/${name}-light.svg`, `docs/${name}-dark.svg`],
+    });
   return list;
 }
 

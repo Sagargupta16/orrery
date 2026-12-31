@@ -1,39 +1,47 @@
 # yaml-language-server: $schema=../skills/orrery/references/diagram.schema.json
+# The moving picture of the README. docs/how-it-works-phone.yaml is the same story for narrow screens.
 title: How orrery works
-subtitle: One YAML spec in, five formats out, with official icons and automatic layout
+subtitle: "Your agent writes the spec, orrery measures the picture, and a fix stays only when the score rises"
 direction: down
+layout: { spacing: compact }
+# Every line draws itself in step order and the node it reaches lights up.
+animate: relay
 legend:
-  solid: Processing flow
-  dotted: Icon lookup
+  solid: Main path
+  dashed: Fixes from the review
+  dotted: Icons
 groups:
-  author: { type: zone, label: You or your agent }
+  author: { type: zone, label: You and your agent }
+  catalog: { type: zone, label: "Official icons, bundled" }
   engine: { type: boundary, label: "orrery CLI (bundled, no install)" }
-  catalog: { type: zone, label: Bundled icon packs, in: engine }
-  libs: { type: zone, label: "npm libraries (fetched, cached)" }
   outputs: { type: zone, label: Outputs }
 nodes:
-  agent: { icon: tabler:robot, label: Agent or editor, in: author }
-  spec: { icon: si:yaml, label: diagram.yaml, note: "nodes, groups, edges", in: author }
-  validate: { icon: tabler:list-check, label: Validate, note: DG1xx codes with fixes, in: engine }
-  aws: { icon: aws:category-compute, label: AWS, note: 810 icons, in: catalog }
-  azure: { icon: azure:virtual-machine, label: Azure, note: 643 icons, in: catalog }
-  gcp: { icon: gcp:cloud-run, label: Google Cloud, note: 233 icons, in: catalog }
-  k8s: { icon: k8s:kubernetes, label: Kubernetes, note: 40 icons, in: catalog }
-  more: { icon: tabler:library, label: "Octicons, Carbon, logos, Tabler, Phosphor", note: "16,947 icons", in: libs }
-  layout: { icon: tabler:hierarchy-3, label: ELK layout, in: engine }
-  check: { icon: tabler:ruler-measure, label: Check, note: DG2xx layout checks, in: engine }
-  render: { icon: tabler:brush, label: Render, in: engine }
-  svg: { icon: logos:svg, label: SVG, in: outputs }
-  png: { icon: tabler:photo, label: PNG, in: outputs }
-  drawio: { icon: si:diagramsdotnet, label: draw.io, in: outputs }
-  tsx: { icon: logos:react, label: React TSX, in: outputs }
-  html: { icon: logos:html-5, label: HTML viewer, in: outputs }
+  # align puts each row of the story side by side.
+  code: { icon: tabler:folder-code, label: Your code, in: author }
+  agent: { icon: tabler:robot, label: Your agent, in: author, align: code }
+  spec: { icon: si:yaml, label: diagram.yaml, in: author, align: agent }
+  aws: { icon: aws:category-compute, label: AWS, note: 810 icons, in: catalog, size: md }
+  azure: { icon: azure:virtual-machine, label: Azure, note: 643 icons, in: catalog, size: md }
+  gcp: { icon: gcp:cloud-run, label: Google Cloud, note: 233 icons, in: catalog, size: md }
+  k8s: { icon: k8s:kubernetes, label: Kubernetes, note: 40 icons, in: catalog, size: md }
+  validate: { icon: tabler:list-check, label: Validate, note: errors with their fix, in: engine }
+  layout: { icon: tabler:hierarchy-3, label: Lay out, note: no coordinates, in: engine, align: validate }
+  review: { icon: tabler:ruler-measure, label: Measure, note: six scores at 880 px, in: engine, align: layout }
+  render: { icon: tabler:brush, label: Render, in: engine, align: review }
+  svg: { icon: logos:svg, label: SVG, in: outputs, size: md }
+  png: { icon: tabler:photo, label: PNG, in: outputs, size: md }
+  drawio: { icon: si:diagramsdotnet, label: draw.io, in: outputs, size: md }
+  tsx: { icon: logos:react, label: React TSX, in: outputs, size: md }
+  html: { icon: logos:html-5, label: HTML, in: outputs, size: md }
 edges:
-  - agent -> spec: writes
-  - spec -> validate -> layout -> check -> render
-  - aws, azure, gcp, k8s ..> render
-  # Render loads these on first use; written in layout order with the arrow flipped.
-  - { from: render, to: more, arrow: start, line: dotted, label: first use }
-  # Validate looks icon ids up in the bundled index; written in layout order with the arrow flipped.
-  - { from: validate, to: catalog, arrow: start, line: dotted }
-  - render -> svg, png, drawio, tsx, html
+  - code -> agent: { label: reads, step: 1 }
+  - agent -> spec: { label: writes, step: 2 }
+  - spec -> validate: { step: 3 }
+  - validate -> layout: { step: 4 }
+  - layout -> review: { step: 5 }
+  # Runs from the review back to the spec; written in layout order with the arrow flipped.
+  - { from: spec, to: review, arrow: start, line: dashed, label: patch, step: 6 }
+  - review -> render: { step: 7 }
+  # The same step as the line above: the measured layout and the icons meet in the renderer.
+  - catalog ..> render: { step: 7 }
+  - render -> outputs: { step: 8 }
