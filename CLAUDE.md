@@ -24,7 +24,7 @@ CI runs all of these, with the tests on Ubuntu and Windows across Node 22, 24 an
 
 ## Not visible in the code
 
-- A published GitHub release runs `publish.yml`: Gemini CLI archive, npm `@sagargupta1610/orrery` (trusted publishing), `.mcpb` bundle, MCP Registry. The tag has to equal the `package.json` version.
+- A published GitHub release runs `publish.yml`: Gemini CLI archive, npm `@sagargupta1610/orrery` (trusted publishing), `.mcpb` bundle, MCP Registry. The tag has to equal the `package.json` version. After a release, move the Action pin in `README.md` (the SHA and its `# vX.Y.Z`): `check-repo.mjs` compares only a pin written as `@vX.Y.Z`.
 - `pages.yml` deploys `site/` (its own pnpm project) to https://sagargupta.online/orrery/ from `main`. Gallery captions come from `examples/README.md`, so a new example needs an entry there.
 - One version sits in `package.json`, both `.claude-plugin/` manifests, `plugin.json`, `gemini-extension.json`, `mcpb/manifest.json`, `server.json`, SKILL.md metadata and the CHANGELOG head; `check-repo.mjs` fails on skew. The root `plugin.json` (Copilot CLI, Cursor) allows only its listed keys.
 - Generated, never edited by hand: `orrery.mjs` and `vendor/` in `skills/orrery/scripts/`, `assets/icons/*.json` and `assets/fonts/metrics.json` in `skills/orrery/`, `examples/*.svg|png`.

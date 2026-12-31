@@ -102,10 +102,11 @@ npx @sagargupta1610/orrery render diagram.yaml -f all --theme both --skin classi
 npx @sagargupta1610/orrery review diagram.yaml
 ```
 
-Node.js 22 or newer is all it needs. The npm version comes out with each GitHub release and can be behind `main`; the npm badge at the top shows it, `npx @sagargupta1610/orrery --help` prints it. What needs a newer one:
+Node.js 22 or newer is all it needs. The npm version comes out with each GitHub release and can be behind `main`; the npm badge at the top shows it, `npx @sagargupta1610/orrery --help` prints it. What needs a newer one than 0.12.2:
 
 - **0.14.0**: the white, still look as the default. Before it, a diagram came out dark and moving unless `--skin classic --theme light --static` (or the same keys in the spec) said otherwise.
-- **0.13.0**: `import mermaid` for sequence, ER, state and Gantt diagrams, several specs in one `validate` or `render`, `review --view`, specs written inside a `doc` document, and the limits of the MCP server.
+- **0.13.0**: `import mermaid` for sequence, ER, state and Gantt diagrams, several specs in one `validate` or `render`, `review --view`, `diff --scale`, specs written inside a `doc` document, and the limits of the MCP server.
+- **The icon counts on this page**: they are the catalogs on `main`. 0.12.2 has 373 fewer, seven of them for Azure.
 
 `main` runs from a clone, with nothing to install:
 
@@ -137,7 +138,7 @@ jobs:
           fail-on: error          # or warning, or review (fail when the review does not pass)
 ```
 
-It runs the npm version of its own release, so pin a [release](https://github.com/Sagargupta16/orrery/releases) and not `main`. `width`, `comment`, `version` and `token` are in [action.yml](action.yml).
+It runs the npm version of its own release, so pin a [release](https://github.com/Sagargupta16/orrery/releases) and not `main`. `v0.12.2` is the newest one. It runs `npx` inside the pull request's checkout and draws the older look (dark and moving); both changed after it, so move the pin when the next release is out. `width`, `comment`, `version` and `token` are in [action.yml](action.yml).
 
 </details>
 
@@ -188,7 +189,7 @@ Or let orrery write the entry:
 npx @sagargupta1610/orrery mcp install claude-code
 ```
 
-It takes `claude-code`, `claude-desktop`, `cursor` for Grok Build, `vscode`, `gemini`, `codex` or `kiro`, writes in the project or with `user` for every project, and keeps every other server in the file.
+It takes `claude-code`, `claude-desktop`, `cursor` for Grok Build, `vscode`, `gemini`, `codex` or `kiro`, and keeps every other server in the file. It writes to the project, or with `user` for every project; for Claude Desktop and Codex your user file is the default.
 
 Each release publishes the server to the MCP Registry as `io.github.Sagargupta16/orrery` and attaches an `.mcpb` bundle for one-click install in Claude Desktop. In hosts that support MCP Apps, a rendered diagram opens in an inline viewer. `orrery mcp --port 8765` serves the same tools over HTTP on 127.0.0.1, where specs are passed as text and nothing is read from or written to disk; a request body over 16 MB gets 413, and past 4 waiting calls the next gets 503. Over either transport a spec may be up to 1 MB with at most 2000 nodes and edges, and a result carries at most 8 MB of outputs.
 
