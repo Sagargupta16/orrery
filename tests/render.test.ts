@@ -424,7 +424,9 @@ describe("TSX", () => {
   });
 
   it("keeps an entity in a node url as text instead of letting JSX decode it", async () => {
-    const s = await layout(model(`nodes:\n  a: { label: A, url: "https://example.com/?q=&amp;" }\n`));
+    const s = await layout(
+      model(`nodes:\n  a: { label: A, url: "https://example.com/?q=&amp;" }\n`),
+    );
     const { code } = await transform(renderTsx(s, "Entity"), { loader: "tsx" });
     expect(code).toContain("https://example.com/?q=&amp;");
   });
