@@ -34,7 +34,7 @@
   "k8s": {
     "title": "Kubernetes Icons",
     "version": "kubernetes/community@70a4bb2",
-    "page": "https://github.com/kubernetes/community/tree/master/icons",
+    "page": "https://github.com/kubernetes/community/tree/main/icons",
     "base": "https://raw.githubusercontent.com/kubernetes/community/70a4bb2d8cc35bb0672f221bad9bc60c27a6f94b/icons/svg",
     "files": {
       "resources/unlabeled": [

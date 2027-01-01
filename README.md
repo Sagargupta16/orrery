@@ -13,7 +13,7 @@ One YAML spec in; SVG, PNG, editable draw.io, a React component and an HTML view
 **[sagargupta.online/orrery](https://sagargupta.online/orrery/)**: every example in light and dark, with its spec and downloads.
 
 [![CI](https://github.com/Sagargupta16/orrery/actions/workflows/ci.yml/badge.svg)](https://github.com/Sagargupta16/orrery/actions/workflows/ci.yml)
-![Version](https://img.shields.io/badge/version-0.15.1-2563eb)
+![Version](https://img.shields.io/badge/version-0.15.2-2563eb)
 ![Icons](https://img.shields.io/badge/official_icons-19%2C176-2563eb)
 ![License](https://img.shields.io/badge/license-MIT-2563eb)
 [![npm](https://img.shields.io/npm/v/%40sagargupta1610%2Forrery?label=npm&color=2563eb)](https://www.npmjs.com/package/@sagargupta1610/orrery)
@@ -363,7 +363,7 @@ The five you need first: `init` copies an example, `validate` finds mistakes and
 | `aws` | 810 | [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/), 2026-07-31 package | bundled |
 | `azure` | 643 | [Azure Architecture Icons](https://learn.microsoft.com/en-us/azure/architecture/icons/) V25 | bundled |
 | `gcp` | 233 | [Google Cloud icons](https://cloud.google.com/icons), core and category icons mapped to products as in Google's May 2026 guide | bundled |
-| `k8s` | 40 | [Kubernetes community icons](https://github.com/kubernetes/community/tree/master/icons) | bundled |
+| `k8s` | 40 | [Kubernetes community icons](https://github.com/kubernetes/community/tree/main/icons) | bundled |
 | `github` | 410 | [GitHub Octicons](https://primer.style/octicons) | npm `@primer/octicons` |
 | `ibm` | 2,789 | [IBM Carbon icons](https://carbondesignsystem.com/elements/icons/library/), IBM's diagram node icons and product glyphs | npm `@iconify-json/carbon` |
 | `logos` | 2,254 | [SVG Logos](https://github.com/gilbarbara/logos) | npm `@iconify-json/logos` |

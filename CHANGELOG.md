@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Follows [Semantic Versioning](https://semver.org/).
 
+## [0.15.2] - 2027-01-01
+
+### Fixed
+
+- **A TSX attribute keeps the text the spec wrote.** An attribute value holding `&` is written as a string expression, so JSX no longer reads entities in it and the component matches the SVG.
+- SKILL.md counts 8,633 generic symbols (it still said 7,832), and `sync-icons` now keeps that number current. Dead and moved links in the docs point at their current addresses.
+
 ## [0.15.1] - 2026-11-28
 
 ### Fixed
