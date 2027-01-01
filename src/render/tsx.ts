@@ -58,7 +58,8 @@ function attrValue(name: string, value: string): string {
     return `{{ ${obj.join(", ")} }}`;
   }
   if (decoded.includes(UID)) return templateLiteral(decoded);
-  return /["\\{}]/.test(decoded) ? `{${JSON.stringify(decoded)}}` : `"${decoded}"`;
+  // JSX decodes entities in a quoted attribute, not in a string expression.
+  return /["\\{}&]/.test(decoded) ? `{${JSON.stringify(decoded)}}` : `"${decoded}"`;
 }
 
 /** A JSX expression holding a template literal, with the id placeholder swapped for `${uid}`. */

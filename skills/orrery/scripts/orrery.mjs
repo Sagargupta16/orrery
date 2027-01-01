@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// orrery 0.15.1 (MIT). Generated from src/ by scripts/build.mjs; do not edit.
+// orrery 0.15.2 (MIT). Generated from src/ by scripts/build.mjs; do not edit.
 // Bundles yaml (ISC, Eemeli Aro). ELK (EPL-2.0) and resvg (MPL-2.0) load from ./vendor.
 import { createRequire as __sdwRequire } from "node:module";
 const require = __sdwRequire(import.meta.url);
@@ -9888,7 +9888,7 @@ function hexColor(r6, value2, key, where, subject, extra = []) {
 }
 
 // src/cli/help.ts
-var VERSION = true ? "0.15.1" : "dev";
+var VERSION = true ? "0.15.2" : "dev";
 var HELP = `orrery ${VERSION}: architecture and system design diagrams with official icons
 
 Usage:
@@ -27842,7 +27842,7 @@ function attrValue(name2, value2) {
     return `{{ ${obj.join(", ")} }}`;
   }
   if (decoded2.includes(UID)) return templateLiteral(decoded2);
-  return /["\\{}]/.test(decoded2) ? `{${JSON.stringify(decoded2)}}` : `"${decoded2}"`;
+  return /["\\{}&]/.test(decoded2) ? `{${JSON.stringify(decoded2)}}` : `"${decoded2}"`;
 }
 function templateLiteral(s) {
   const body = s.replace(/[`\\]/g, "\\$&").replaceAll("$", "\\$").replaceAll(`${UID}-`, "${uid}-");
@@ -39564,7 +39564,7 @@ var TOOLS = [
 var SERVER = {
   name: "orrery",
   title: "orrery",
-  version: true ? "0.15.1" : "dev"
+  version: true ? "0.15.2" : "dev"
 };
 var MODERN = ["2026-07-28"];
 var LEGACY = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];

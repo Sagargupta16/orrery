@@ -2,7 +2,7 @@
 name: orrery
 description: >-
   Draws professional diagrams with official icons (AWS, Azure, Google Cloud, Kubernetes, GitHub,
-  IBM, 5,618 tech logos and 7,832 generic symbols) for architecture and system design,
+  IBM, 5,618 tech logos and 8,633 generic symbols) for architecture and system design,
   flowcharts, BPMN processes and swimlanes, sequence, ER and state machine diagrams, timelines
   and roadmaps, org charts and trees, mind maps and customer journeys, rendered to SVG and PNG for
   docs and READMEs plus draw.io, React TSX, HTML and Mermaid. Use when the user asks for an
@@ -14,7 +14,7 @@ description: >-
   sequence, ER, state or gantt diagram into a clean diagram with real vendor icons.
 license: MIT
 metadata:
-  version: "0.15.1"
+  version: "0.15.2"
   author: Sagar Gupta
 ---
 

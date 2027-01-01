@@ -7,7 +7,7 @@
 | `aws` | 810 | [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/) | 2026-07-31 package | 305 services, 466 resources (light and dark variants), 13 group tiles, 26 categories | bundled |
 | `azure` | 643 | [Azure Architecture Icons](https://learn.microsoft.com/en-us/azure/architecture/icons/) | V25 | Azure services and resources | bundled |
 | `gcp` | 233 | [Google Cloud icons](https://cloud.google.com/icons) | May 2026 icon guide | 19 core product icons, 26 category icons, 188 products mapped to the icon Google assigns them | bundled |
-| `k8s` | 40 | [Kubernetes icons](https://github.com/kubernetes/community/tree/master/icons) | kubernetes/community@70a4bb2 | resource kinds, control plane, infrastructure, the Kubernetes logo | bundled |
+| `k8s` | 40 | [Kubernetes icons](https://github.com/kubernetes/community/tree/main/icons) | kubernetes/community@70a4bb2 | resource kinds, control plane, infrastructure, the Kubernetes logo | bundled |
 | `github` | 410 | [GitHub Octicons](https://primer.style/octicons) | @primer/octicons 19.44.0 | GitHub's own icon set | npm `@primer/octicons` |
 | `ibm` | 2,789 | [IBM Carbon icons](https://carbondesignsystem.com/elements/icons/library/) | Carbon 11.92.0 | IBM's UI icons, which IBM's technical diagram guide puts in diagram nodes, including 208 IBM product glyphs (`ibm:ibm-cloud-kubernetes-service`, `ibm:watsonx-ai`) | npm `@iconify-json/carbon` |
 | `logos` | 2,254 | [SVG Logos](https://github.com/gilbarbara/logos) | 1.2.21 | full-color logos of tools, languages, databases, SaaS | npm `@iconify-json/logos` |

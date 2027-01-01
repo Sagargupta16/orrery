@@ -95,7 +95,7 @@ From Microsoft's guidelines: "In diagrams, we recommend including the product na
 
 ## Kubernetes
 
-The Kubernetes blue #326CE5 comes from the [community icon set](https://github.com/kubernetes/community/tree/master/icons). The repository has no layout rules; its source deck draws clusters, nodes and pod groups as solid blue rounded boxes and namespaces as dashed black rounded boxes, and orrery follows that: `k8s:cluster`, `k8s:node`, `k8s:control-plane` (solid blue) and `k8s:namespace` (dashed). In the same deck, reference links are solid and "creates" links are dashed.
+The Kubernetes blue #326CE5 comes from the [community icon set](https://github.com/kubernetes/community/tree/main/icons). The repository has no layout rules; its source deck draws clusters, nodes and pod groups as solid blue rounded boxes and namespaces as dashed black rounded boxes, and orrery follows that: `k8s:cluster`, `k8s:node`, `k8s:control-plane` (solid blue) and `k8s:namespace` (dashed). In the same deck, reference links are solid and "creates" links are dashed.
 
 ## C4 model
 
@@ -118,7 +118,7 @@ Any group takes `color:` (border and label), `fill:` (background or `none`), `ic
 
 ## Processes and swimlanes
 
-Pools and lanes follow [BPMN 2.0.2](https://www.omg.org/spec/BPMN/2.0.2/) (OMG formal/13-12-09, Pool and Participant, Lanes) and draw the way the bpmn.io modeler does ([`BpmnRenderer.js`](https://github.com/bpmn-io/bpmn-js/blob/develop/lib/draw/BpmnRenderer.js), [`BpmnRenderUtil.js`](https://github.com/bpmn-io/bpmn-js/blob/develop/lib/draw/BpmnRenderUtil.js)): square bands with a 1.5 px border in its one line color hsl(225, 10%, 15%) (#22242A), no fill, and the name centered in a 30 px strip across the flow. bpmn.io sets names in 12 px Arial; orrery keeps its 13 px semibold group label.
+Pools and lanes follow [BPMN 2.0.2](https://www.omg.org/spec/BPMN/2.0.2/) (OMG formal/13-12-09, Pool and Participant, Lanes) and draw the way the bpmn.io modeler does ([`BpmnRenderer.js`](https://github.com/bpmn-io/bpmn-js/blob/main/lib/draw/BpmnRenderer.js), [`BpmnRenderUtil.js`](https://github.com/bpmn-io/bpmn-js/blob/main/lib/draw/BpmnRenderUtil.js)): square bands with a 1.5 px border in its one line color hsl(225, 10%, 15%) (#22242A), no fill, and the name centered in a 30 px strip across the flow. bpmn.io sets names in 12 px Arial; orrery keeps its 13 px semibold group label.
 
 | Type | Border | Strip | Notes |
 | --- | --- | --- | --- |

@@ -906,6 +906,10 @@ function updateDocs(before, after) {
     ],
     [`${sum(before, ["logos", "si"])} tech logos`, `${sum(after, ["logos", "si"])} tech logos`],
     [`${sum(before, ["tabler"])} neutral symbols`, `${sum(after, ["tabler"])} neutral symbols`],
+    [
+      `${sum(before, ["tabler", "ph"])} generic symbols`,
+      `${sum(after, ["tabler", "ph"])} generic symbols`,
+    ],
     ...Object.entries(PROSE_LABELS)
       .filter(([k]) => before.packs[k] && after.packs[k])
       .map(([k, label]) => [`${label} (${sum(before, [k])})`, `${label} (${sum(after, [k])})`]),
